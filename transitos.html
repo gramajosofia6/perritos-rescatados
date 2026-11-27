@@ -1,0 +1,214 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sumate como hogar de tránsito en La Plata para perros y gatos rescatados. Cubrimos gastos veterinarios mientras brindás contención temporal.">
+  <title>Hogares de Tránsito | Perritos Rescatados La Plata</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos del proyecto (CSS puro sin frameworks) -->
+  <link rel="stylesheet" href="estilos.css">
+ 
+</head>
+<body>
+
+  <!-- ======================================================================
+       ORGANISMO: ENCABEZADO DEL SITIO
+       ====================================================================== -->
+  <header class="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__barra">
+      <a href="index.html" class="encabezado-sitio__marca" title="Volver al inicio">Perritos Rescatados</a>
+
+      <!-- Navegación hacia todas las vistas del proyecto -->
+      <nav class="navegacion-sitio" id="navegacionPrincipal" aria-label="Navegación principal">
+        <ul class="navegacion-sitio__lista">
+          <li><a href="adopciones.html" class="navegacion-sitio__enlace">Adopciones</a></li>
+          <li><a href="transitos.html" class="navegacion-sitio__enlace navegacion-sitio__enlace--activo" aria-current="page">Tránsitos</a></li>
+          <li><a href="ayudar.html" class="navegacion-sitio__enlace">Ayudar</a></li>
+          <li><a href="finales-felices.html" class="navegacion-sitio__enlace">Finales felices</a></li>
+          <li><a href="contacto.html" class="navegacion-sitio__enlace">Contacto</a></li>
+          <li><a href="sistema.html" class="navegacion-sitio__enlace">Sistema de diseño</a></li>
+        </ul>
+      </nav>
+
+      <div class="encabezado-sitio__acciones">
+        <a href="ayudar.html#donar" class="btn-alerta">Donar</a>
+        <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacionPrincipal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         ORGANISMO / SECCIÓN: HOGARES DE TRÁNSITO
+         ==================================================================== -->
+    <section class="seccion-transitos contenedor" aria-labelledby="titulo-transitos">
+      
+      <!-- Flechita para volver al Home -->
+      <div class="seccion-transitos__retorno">
+        <a href="index.html" class="enlace-retorno" title="Volver a la página principal">
+          <span aria-hidden="true">&larr;</span> Volver al inicio
+        </a>
+      </div>
+
+      <!-- Título principal y bajada explicativa -->
+      <header class="seccion-transitos__encabezado">
+        <h1 id="titulo-transitos" class="seccion-transitos__titulo">Hogares de tránsito</h1>
+        <p class="seccion-transitos__bajada">
+          Un hogar de tránsito aloja y cuida de forma temporal a un animal rescatado mientras espera su familia definitiva.
+        </p>
+      </header>
+
+      <!-- Grid macro estructural (1 columna en mobile, 2 columnas en desktop) -->
+      <div class="seccion-transitos__grid">
+        
+        <!-- COLUMNA 1: ROL Y COMPROMISO INSTITUCIONAL -->
+        <div class="seccion-transitos__info">
+          
+          <!-- TARJETA: ¿Cuál es tu rol? -->
+          <article class="tarjeta-rol">
+            <h2 class="tarjeta-rol__titulo">¿Cuál es tu rol?</h2>
+            <p class="tarjeta-rol__texto">
+              Brindas techo, cariño , rutina diaria y contención mientras nosotros nos encargamos de difundir la adopción y coordinar el proceso.
+            </p>
+          </article>
+
+          <!-- SECCIÓN / RECUADRO: Compromiso de Perritos Rescatados -->
+          <article class="caja-compromiso" aria-labelledby="titulo-compromiso">
+            <h2 id="titulo-compromiso" class="caja-compromiso__titulo">Compromiso de Perritos Rescatados</h2>
+            <div class="caja-compromiso__borde">
+              <ul class="caja-compromiso__lista">
+                <li>Cubrimos gastos veterinarios y urgencias.</li>
+                <li>Acompañamiento y seguimiento constante.</li>
+                <li>Difusión activa para encontrar adopción.</li>
+                <li>Acuerdo claro sobre tiempo y necesidades .</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- COLUMNA 2: FORMULARIO DE POSTULACIÓN CON FEEDBACK EN CSS PURO -->
+        <div class="seccion-transitos__form-wrap">
+          <section class="modulo-formulario" aria-labelledby="titulo-postulacion">
+            <h2 id="titulo-postulacion" class="modulo-formulario__titulo">Postulate como hogar de tránsito</h2>
+
+            <form class="formulario-transito" onsubmit="return false;">
+              
+              <!-- Campo 1: Nombre y apellido -->
+              <div class="campo-formulario">
+                <label for="campo-nombre" class="etiqueta-campo">Nombre y apellido</label>
+                <input 
+                  type="text" 
+                  id="campo-nombre" 
+                  name="nombre" 
+                  class="campo-texto" 
+                  placeholder="ej : Camila Perez" 
+                  required
+                >
+              </div>
+
+              <!-- Campo 2: Barrio en La Plata -->
+              <div class="campo-formulario">
+                <label for="campo-barrio" class="etiqueta-campo">Barrio en La Plata</label>
+                <input 
+                  type="text" 
+                  id="campo-barrio" 
+                  name="barrio" 
+                  class="campo-texto" 
+                  placeholder="ej : Centro, Tolosa , Meridiano V" 
+                  required
+                >
+              </div>
+
+              <!-- Campo 3: Vivienda y otras mascotas -->
+              <div class="campo-formulario">
+                <label for="campo-vivienda" class="etiqueta-campo">Vivienda y otras mascotas</label>
+                <input 
+                  type="text" 
+                  id="campo-vivienda" 
+                  name="vivienda" 
+                  class="campo-texto" 
+                  placeholder="ej : Casa  o depto  con red/patio. ¿tenes otros animales?" 
+                  required
+                >
+              </div>
+
+              <!-- Campo 4: WhatsApp de contacto -->
+              <div class="campo-formulario">
+                <label for="campo-whatsapp" class="etiqueta-campo">WhatsApp de contacto</label>
+                <input 
+                  type="tel" 
+                  id="campo-whatsapp" 
+                  name="whatsapp" 
+                  class="campo-texto" 
+                  placeholder="ej : 221...." 
+                  required
+                >
+              </div>
+
+              <!-- MECANISMO EN CSS PURO: Checkbox oculto + Label botón + Checklist de confirmación -->
+              <div class="accion-postulacion">
+                <input type="checkbox" id="toggle-envio-postulacion" class="control-envio-postulacion">
+                <label for="toggle-envio-postulacion" class="btn-primario btn-enviar-postulacion">
+                  Enviar postulación
+                </label>
+
+                <!-- CHECKLIST DE ENVÍO CONFIRMADO (Visible solo cuando el checkbox está :checked) -->
+                <div class="confirmacion-postulacion" role="status" aria-live="polite">
+                  <div class="confirmacion-postulacion__encabezado">
+                    <span class="confirmacion-postulacion__icono" aria-hidden="true">&#10004;</span>
+                    <h3 class="confirmacion-postulacion__titulo">¡Postulación enviada con éxito!</h3>
+                  </div>
+                  <p class="confirmacion-postulacion__bajada">
+                    Recibimos tus datos. Te contactaremos por WhatsApp para coordinar los detalles.
+                  </p>
+                  <ul class="confirmacion-postulacion__checklist">
+                    <li><span class="checklist-tilde" aria-hidden="true">&#10004;</span> Datos de contacto registrados.</li>
+                    <li><span class="checklist-tilde" aria-hidden="true">&#10004;</span> Zona en La Plata verificada.</li>
+                    <li><span class="checklist-tilde" aria-hidden="true">&#10004;</span> Coordinación de entrevista por WhatsApp dentro de 24-48 hs.</li>
+                  </ul>
+                </div>
+              </div>
+
+            </form>
+          </section>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ORGANISMO: PIE DEL SITIO
+       ====================================================================== -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__contenido">
+      <p class="pie-sitio__titulo">Perritos Rescatados . La Plata</p>
+      <p class="pie-sitio__subtitulo">Instagram: @perritosrescatados · Red de tránsitos</p>
+    </div>
+  </footer>
+
+  <!-- Script accesible para alternar menú mobile sin dependencias -->
+  <script>
+    const btnMenu = document.getElementById('btnMenuMobile');
+    const navPrincipal = document.getElementById('navegacionPrincipal');
+
+    if (btnMenu && navPrincipal) {
+      btnMenu.addEventListener('click', () => {
+        const estaAbierto = navPrincipal.classList.toggle('esta-abierto');
+        btnMenu.setAttribute('aria-expanded', estaAbierto);
+      });
+    }
+  </script>
+</body>
+</html>
