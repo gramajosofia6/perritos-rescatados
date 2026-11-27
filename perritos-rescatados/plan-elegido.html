@@ -1,0 +1,169 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Confirmá tu plan de apadrinamiento mensual para Perritos Rescatados en La Plata. Ayudanos a sostener vacunas, tratamientos y alimento.">
+  <title>Plan Elegido | Perritos Rescatados La Plata</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos del proyecto (CSS puro sin frameworks) -->
+  <link rel="stylesheet" href="estilos.css">
+  
+</head>
+<body>
+
+  <!-- ======================================================================
+       ORGANISMO: ENCABEZADO DEL SITIO (Cabecera limpia sin botón Donar)
+       ====================================================================== -->
+  <header class="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__barra">
+      <a href="index.html" class="encabezado-sitio__marca" title="Volver al inicio">Perritos Rescatados</a>
+
+      <!-- Navegación hacia todas las vistas del proyecto -->
+      <nav class="navegacion-sitio" id="navegacionPrincipal" aria-label="Navegación principal">
+        <ul class="navegacion-sitio__lista">
+          <li><a href="adopciones.html" class="navegacion-sitio__enlace">Adopciones</a></li>
+          <li><a href="transitos.html" class="navegacion-sitio__enlace">Tránsitos</a></li>
+          <li><a href="ayudar.html" class="navegacion-sitio__enlace navegacion-sitio__enlace--activo" aria-current="page">Ayudar</a></li>
+          <li><a href="finales-felices.html" class="navegacion-sitio__enlace">Finales felices</a></li>
+          <li><a href="contacto.html" class="navegacion-sitio__enlace">Contacto</a></li>
+          <li><a href="sistema.html" class="navegacion-sitio__enlace">Sistema de diseño</a></li>
+        </ul>
+      </nav>
+
+      <div class="encabezado-sitio__acciones">
+        <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacionPrincipal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         ORGANISMO / SECCIÓN: PLAN ELEGIDO
+         ==================================================================== -->
+    <section class="seccion-plan-elegido contenedor" aria-labelledby="titulo-plan-elegido">
+      
+      <!-- Flechita para volver a Cómo ayudar -->
+      <div class="seccion-plan-elegido__retorno">
+        <a href="ayudar.html" class="enlace-retorno" title="Volver a cómo ayudar">
+          <span aria-hidden="true">&larr;</span> Volver a cómo ayudar
+        </a>
+      </div>
+
+      <!-- Título principal -->
+      <header class="seccion-plan-elegido__encabezado">
+        <h1 id="titulo-plan-elegido" class="seccion-plan-elegido__titulo">Plan elegido</h1>
+      </header>
+
+      <!-- Contenedor del formulario y datos de transferencia -->
+      <div class="seccion-plan-elegido__contenido">
+        
+        <form class="formulario-plan-elegido" onsubmit="return false;">
+          
+          <!-- Campo 1: Nombre y apellido -->
+          <div class="campo-formulario">
+            <label for="campo-padrino-nombre" class="etiqueta-campo">Nombre y apellido</label>
+            <input 
+              type="text" 
+              id="campo-padrino-nombre" 
+              name="nombre" 
+              class="campo-texto" 
+              placeholder="ej : Camila Perez" 
+              required
+            >
+          </div>
+
+          <!-- Campo 2: Correo electrónico -->
+          <div class="campo-formulario">
+            <label for="campo-padrino-email" class="etiqueta-campo">Correo electrónico</label>
+            <input 
+              type="email" 
+              id="campo-padrino-email" 
+              name="email" 
+              class="campo-texto" 
+              placeholder="Ej : camila@..." 
+              required
+            >
+          </div>
+
+          <!-- Campo 3: Preferencia o comentario -->
+          <div class="campo-formulario">
+            <label for="campo-padrino-comentario" class="etiqueta-campo">Preferencia o comentario</label>
+            <input 
+              type="text" 
+              id="campo-padrino-comentario" 
+              name="comentario" 
+              class="campo-texto" 
+              placeholder="Ej: Prefiero que el aporte vaya a alimento o urgencias .,"
+            >
+          </div>
+
+          <!-- Recuadro de transferencia con borde dorado/ámbar -->
+          <article class="tarjeta-alias tarjeta-alias--plan" aria-label="Datos bancarios para transferencia mensual">
+            <p class="tarjeta-alias__linea"><span class="tarjeta-alias__etiqueta">Alias :</span> <strong>PERRITOSRESCATADOS01</strong></p>
+            <p class="tarjeta-alias__linea"><span class="tarjeta-alias__etiqueta">Titular :</span> Julia De Feo.</p>
+          </article>
+
+          <!-- MECANISMO EN CSS PURO: Checkbox oculto + Botón Confirmar dorado + Checklist confirmación -->
+          <div class="accion-confirmar-plan">
+            <input type="checkbox" id="toggle-confirmar-padrino" class="control-envio-padrino">
+            <label for="toggle-confirmar-padrino" class="btn-secundario btn-confirmar-padrino">
+              Confirmar
+            </label>
+
+            <!-- CHECKLIST DE ENVÍO CONFIRMADO (Visible solo cuando el checkbox está :checked) -->
+            <div class="confirmacion-plan-elegido" role="status" aria-live="polite">
+              <div class="confirmacion-plan-elegido__encabezado">
+                <span class="confirmacion-plan-elegido__icono" aria-hidden="true">&#10004;</span>
+                <h3 class="confirmacion-plan-elegido__titulo">¡Apadrinamiento confirmado con éxito!</h3>
+              </div>
+              <p class="confirmacion-plan-elegido__bajada">
+                Registramos tu compromiso mensual. Te enviaremos un correo con el comprobante de bienvenida y novedades periódicas de los rescatados.
+              </p>
+              <ul class="confirmacion-plan-elegido__checklist">
+                <li><span class="checklist-tilde" aria-hidden="true">&#10004;</span> Datos de contacto y preferencias registrados.</li>
+                <li><span class="checklist-tilde" aria-hidden="true">&#10004;</span> Alias oficial verificado (PERRITOSRESCATADOS01).</li>
+                <li><span class="checklist-tilde" aria-hidden="true">&#10004;</span> Seguimiento mensual y reporte de rescates asignado.</li>
+              </ul>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ORGANISMO: PIE DEL SITIO
+       ====================================================================== -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__contenido">
+      <p class="pie-sitio__titulo">Perritos Rescatados . La Plata</p>
+      <p class="pie-sitio__subtitulo">Instagram: @perritosrescatados · Red de tránsitos</p>
+    </div>
+  </footer>
+
+  <!-- Script accesible para alternar menú mobile sin dependencias -->
+  <script>
+    const btnMenu = document.getElementById('btnMenuMobile');
+    const navPrincipal = document.getElementById('navegacionPrincipal');
+
+    if (btnMenu && navPrincipal) {
+      btnMenu.addEventListener('click', () => {
+        const estaAbierto = navPrincipal.classList.toggle('esta-abierto');
+        btnMenu.setAttribute('aria-expanded', estaAbierto);
+      });
+    }
+  </script>
+</body>
+</html>

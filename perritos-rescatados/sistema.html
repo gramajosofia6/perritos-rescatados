@@ -1,0 +1,499 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentación técnica y sistema de diseño de Perritos Rescatados (La Plata): variables en :root, componentes atómicos, CSS Grid y decisiones de diseño.">
+  <title>Sistema de Diseño | Perritos Rescatados La Plata</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos del proyecto (CSS puro sin frameworks) -->
+  <link rel="stylesheet" href="estilos.css">
+ 
+</head>
+<body>
+
+  <!-- ======================================================================
+       ORGANISMO: ENCABEZADO DEL SITIO
+       ====================================================================== -->
+  <header class="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__barra">
+      <a href="index.html" class="encabezado-sitio__marca" title="Volver al inicio">Perritos Rescatados</a>
+
+      <!-- Navegación hacia todas las vistas del proyecto -->
+      <nav class="navegacion-sitio" id="navegacionPrincipal" aria-label="Navegación principal">
+        <ul class="navegacion-sitio__lista">
+          <li><a href="adopciones.html" class="navegacion-sitio__enlace">Adopciones</a></li>
+          <li><a href="transitos.html" class="navegacion-sitio__enlace">Tránsitos</a></li>
+          <li><a href="ayudar.html" class="navegacion-sitio__enlace">Ayudar</a></li>
+          <li><a href="finales-felices.html" class="navegacion-sitio__enlace">Finales felices</a></li>
+          <li><a href="contacto.html" class="navegacion-sitio__enlace">Contacto</a></li>
+          <li><a href="sistema.html" class="navegacion-sitio__enlace navegacion-sitio__enlace--activo" aria-current="page">Sistema de diseño</a></li>
+        </ul>
+      </nav>
+
+      <div class="encabezado-sitio__acciones">
+        <a href="ayudar.html" class="btn-alerta">Donar</a>
+        <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacionPrincipal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         ORGANISMO / SECCIÓN: SISTEMA DE DISEÑO Y DOCUMENTACIÓN
+         ==================================================================== -->
+    <section class="seccion-sistema contenedor" aria-labelledby="titulo-sistema">
+      
+      <!-- Flechita para volver al Home -->
+      <div class="seccion-sistema__retorno">
+        <a href="index.html" class="enlace-retorno" title="Volver a la página principal">
+          <span aria-hidden="true">&larr;</span> Volver al inicio
+        </a>
+      </div>
+
+      <!-- Título principal y presentación -->
+      <header class="seccion-sistema__encabezado">
+        <h1 id="titulo-sistema" class="seccion-sistema__titulo">Sistema de diseño</h1>
+        <p class="seccion-sistema__bajada">
+          Documentación técnica, fundamentos visuales, inventario de componentes y decisiones de arquitectura frontend del proyecto <strong>Perritos Rescatados</strong> (Sofía Gramajo).
+        </p>
+      </header>
+
+      <!-- ==================================================================
+           A) SOBRE EL CASO
+           ================================================================== -->
+      <article class="doc-bloque" aria-labelledby="subtitulo-caso">
+        <div class="doc-bloque__cabecera">
+          <span class="doc-bloque__etiqueta">Etapa 3.1 &middot; Sección A</span>
+          <h2 id="subtitulo-caso" class="doc-bloque__titulo">Sobre el caso</h2>
+        </div>
+
+        <div class="doc-caso-grid">
+          <div class="doc-caso-tarjeta">
+            <h3 class="doc-caso-tarjeta__titulo">¿Quiénes somos?</h3>
+            <p class="doc-caso-tarjeta__texto">
+              <strong>Perritos Rescatados</strong> es una agrupación independiente y solidaria activa en la ciudad de <strong>La Plata desde 2023</strong>. No contamos con refugio físico ni subsidios estatales: cada perro o gato rescatado es alojado y cuidado de forma temporal gracias a una <strong>red voluntaria de hogares de tránsito</strong> y a los aportes de la comunidad que permiten costear tratamientos, cirugías, guarderías y alimento.
+            </p>
+          </div>
+
+          <div class="doc-caso-tarjeta">
+            <h3 class="doc-caso-tarjeta__titulo">Público destinatario</h3>
+            <ul class="doc-caso-tarjeta__lista">
+              <li><strong>Adoptantes potenciales:</strong> Familias y personas de La Plata y alrededores comprometidas con una adopción consciente, seguimiento veterinario y tenencia responsable.</li>
+              <li><strong>Hogares de tránsito:</strong> Vecinas y vecinos que brindan espacio, tiempo, afecto y rutina diaria temporal a un animal mientras espera su familia definitiva.</li>
+              <li><strong>Comunidad, donantes y socios:</strong> Colaboradores que aportan transferencias directas ante urgencias veterinarias o se suman a planes de apadrinamiento mensual.</li>
+            </ul>
+          </div>
+
+          <div class="doc-caso-tarjeta doc-caso-tarjeta--destacada">
+            <h3 class="doc-caso-tarjeta__titulo">Objetivo de la presencia web</h3>
+            <p class="doc-caso-tarjeta__texto">
+              Centralizar y ordenar la comunicación digital de la organización: visibilizar animales disponibles con filtros ágiles, facilitar la postulación de tránsitos, transparentar las deudas veterinarias acumuladas y brindar canales claros para el apadrinamiento recurrente y la donación directa, garantizando una experiencia accesible, rápida y empática en cualquier dispositivo.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           B) ANÁLISIS DE REFERENCIA
+           ================================================================== -->
+      <article class="doc-bloque" aria-labelledby="subtitulo-referencia">
+        <div class="doc-bloque__cabecera">
+          <span class="doc-bloque__etiqueta">Etapa 3.1 &middot; Sección B</span>
+          <h2 id="subtitulo-referencia" class="doc-bloque__titulo">Análisis de referencia</h2>
+        </div>
+
+        <div class="doc-referencia-caja">
+          <p class="doc-referencia-caja__texto">
+            Como síntesis de la <strong>Etapa 1.2</strong>, aclaro que <strong>no se tomó como base ni se analizó un sitio web externo de referencia prediseñado</strong>. Por el contrario, la investigación y el diagnóstico se centraron de forma directa y honesta en la <strong>comunicación real de Perritos Rescatados en La Plata</strong>, analizando sus publicaciones cotidianas en redes sociales, sus dinámicas de tránsito en hogares voluntarios y las necesidades urgentes de la comunidad proteccionista local.
+          </p>
+          <p class="doc-referencia-caja__texto">
+            A partir de este relevamiento de campo se identificaron tres patrones críticos: la necesidad de un catálogo visualmente claro con datos inmediatos (edad, tamaño, estado), la simplificación de los formularios de postulación sin barreras técnicas, y la urgencia de visibilizar montos exactos de deudas en clínicas veterinarias para generar confianza y transparencia.
+          </p>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           C) VARIABLES DEL SISTEMA (TOKENS EN :ROOT)
+           ================================================================== -->
+      <article class="doc-bloque" aria-labelledby="subtitulo-variables">
+        <div class="doc-bloque__cabecera">
+          <span class="doc-bloque__etiqueta">Etapa 3.1 &middot; Sección C</span>
+          <h2 id="subtitulo-variables" class="doc-bloque__titulo">Variables del sistema (<code>:root</code>)</h2>
+        </div>
+
+        <!-- C.1 Paleta de Colores Semántica -->
+        <div class="doc-subbloque">
+          <h3 class="doc-subbloque__titulo">1. Paleta de colores semántica</h3>
+          <p class="doc-subbloque__desc">Tokens de color definidos en <code>:root</code> para garantizar contraste, accesibilidad visual y coherencia identitaria.</p>
+          
+          <div class="doc-colores-grilla">
+            <!-- Primario -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-primario);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-primario</code>
+                <span class="doc-muestra-color__valor">#2B388F</span>
+                <span class="doc-muestra-color__rol">Identidad, cabecera, footer y botones primarios</span>
+              </div>
+            </div>
+
+            <!-- Secundario -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-secundario);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-secundario</code>
+                <span class="doc-muestra-color__valor">#F5A623</span>
+                <span class="doc-muestra-color__rol">Acentos secundarios, bordes de planes y botón confirmar</span>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-cta);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-cta</code>
+                <span class="doc-muestra-color__valor">#E05A2B</span>
+                <span class="doc-muestra-color__rol">Llamados a la acción prioritarios y filtros activos</span>
+              </div>
+            </div>
+
+            <!-- Alerta -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-alerta);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-alerta</code>
+                <span class="doc-muestra-color__valor">#D93830</span>
+                <span class="doc-muestra-color__rol">Botón Donar, deuda urgente y estados críticos</span>
+              </div>
+            </div>
+
+            <!-- Fondo -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-fondo); border: 1px solid var(--color-borde);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-fondo</code>
+                <span class="doc-muestra-color__valor">#F4EFEA</span>
+                <span class="doc-muestra-color__rol">Fondo general cálido del sitio</span>
+              </div>
+            </div>
+
+            <!-- Superficie -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-superficie); border: 1px solid var(--color-borde);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-superficie</code>
+                <span class="doc-muestra-color__valor">#FFFFFF</span>
+                <span class="doc-muestra-color__rol">Tarjetas, módulos y contenedores elevados</span>
+              </div>
+            </div>
+
+            <!-- Texto -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-texto);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-texto</code>
+                <span class="doc-muestra-color__valor">#1A1A18</span>
+                <span class="doc-muestra-color__rol">Texto principal y títulos de alta legibilidad</span>
+              </div>
+            </div>
+
+            <!-- Texto Suave -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-texto-suave);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-texto-suave</code>
+                <span class="doc-muestra-color__valor">#5A5A66</span>
+                <span class="doc-muestra-color__rol">Bajadas, metadatos y descripciones secundarias</span>
+              </div>
+            </div>
+
+            <!-- Borde -->
+            <div class="doc-muestra-color">
+              <div class="doc-muestra-color__swatch" style="background-color: var(--color-borde);"></div>
+              <div class="doc-muestra-color__info">
+                <code class="doc-muestra-color__token">--color-borde</code>
+                <span class="doc-muestra-color__valor">#E2DDD7</span>
+                <span class="doc-muestra-color__rol">Líneas divisorias y contornos estructurales</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C.2 Escala Tipográfica Nombrada -->
+        <div class="doc-subbloque">
+          <h3 class="doc-subbloque__titulo">2. Escala tipográfica nombrada (Familia: 'Inter')</h3>
+          <p class="doc-subbloque__desc">Jerarquía modular basada en proporciones armoniosas vinculada desde Google Fonts.</p>
+          
+          <div class="doc-tipografia-lista">
+            <div class="doc-tipo-item">
+              <div class="doc-tipo-item__meta">
+                <code>--tipo-display</code>
+                <span>2.25rem (36px)</span>
+              </div>
+              <p class="doc-tipo-item__muestra" style="font-size: var(--tipo-display); font-weight: 800; line-height: 1.15;">
+                Rescatamos en La Plata desde 2023
+              </p>
+            </div>
+
+            <div class="doc-tipo-item">
+              <div class="doc-tipo-item__meta">
+                <code>--tipo-xl</code>
+                <span>1.75rem (28px)</span>
+              </div>
+              <p class="doc-tipo-item__muestra" style="font-size: var(--tipo-xl); font-weight: 800;">
+                Hogares de tránsito y adopciones responsables
+              </p>
+            </div>
+
+            <div class="doc-tipo-item">
+              <div class="doc-tipo-item__meta">
+                <code>--tipo-lg</code>
+                <span>1.25rem (20px)</span>
+              </div>
+              <p class="doc-tipo-item__muestra" style="font-size: var(--tipo-lg); font-weight: 700;">
+                Mora · En Adopción · Mediana · 2 años
+              </p>
+            </div>
+
+            <div class="doc-tipo-item">
+              <div class="doc-tipo-item__meta">
+                <code>--tipo-base</code>
+                <span>1rem (16px)</span>
+              </div>
+              <p class="doc-tipo-item__muestra" style="font-size: var(--tipo-base); line-height: 1.5;">
+                Cuidamos perros y gatos rescatados a través de hogares de tránsito en La Plata mientras esperan su familia definitiva.
+              </p>
+            </div>
+
+            <div class="doc-tipo-item">
+              <div class="doc-tipo-item__meta">
+                <code>--tipo-sm</code>
+                <span>0.875rem (14px)</span>
+              </div>
+              <p class="doc-tipo-item__muestra" style="font-size: var(--tipo-sm); color: var(--color-texto-suave);">
+                Instagram: @perritosrescatados · Red de tránsitos · Vacunados y desparasitados
+              </p>
+            </div>
+
+            <div class="doc-tipo-item">
+              <div class="doc-tipo-item__meta">
+                <code>--tipo-xs</code>
+                <span>0.75rem (12px)</span>
+              </div>
+              <p class="doc-tipo-item__muestra" style="font-size: var(--tipo-xs); color: var(--color-texto-suave);">
+                Etiqueta técnica, badges contextuales y pies legales
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- C.3 Escala de Espaciado (Regla del 8) -->
+        <div class="doc-subbloque">
+          <h3 class="doc-subbloque__titulo">3. Escala de espaciado (Regla del 8)</h3>
+          <p class="doc-subbloque__desc">Módulos múltiplos de 8px para márgenes, paddings y respiración interna.</p>
+          
+          <div class="doc-espacios-grilla">
+            <div class="doc-espacio-item">
+              <div class="doc-espacio-item__barra" style="height: var(--espacio-xs); width: var(--espacio-xs);"></div>
+              <code>--espacio-xs</code>
+              <span>0.5rem (8px)</span>
+            </div>
+            <div class="doc-espacio-item">
+              <div class="doc-espacio-item__barra" style="height: var(--espacio-sm); width: var(--espacio-sm);"></div>
+              <code>--espacio-sm</code>
+              <span>1rem (16px)</span>
+            </div>
+            <div class="doc-espacio-item">
+              <div class="doc-espacio-item__barra" style="height: var(--espacio-md); width: var(--espacio-md);"></div>
+              <code>--espacio-md</code>
+              <span>1.5rem (24px)</span>
+            </div>
+            <div class="doc-espacio-item">
+              <div class="doc-espacio-item__barra" style="height: var(--espacio-lg); width: var(--espacio-lg);"></div>
+              <code>--espacio-lg</code>
+              <span>2rem (32px)</span>
+            </div>
+            <div class="doc-espacio-item">
+              <div class="doc-espacio-item__barra" style="height: var(--espacio-xl); width: var(--espacio-xl);"></div>
+              <code>--espacio-xl</code>
+              <span>4rem (64px)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           D) INVENTARIO DE COMPONENTES (ATOMIC DESIGN + BEM)
+           ================================================================== -->
+      <article class="doc-bloque" aria-labelledby="subtitulo-inventario">
+        <div class="doc-bloque__cabecera">
+          <span class="doc-bloque__etiqueta">Etapa 3.1 &middot; Sección D</span>
+          <h2 id="subtitulo-inventario" class="doc-bloque__titulo">Inventario de componentes</h2>
+        </div>
+
+        <!-- D.1 Átomos -->
+        <div class="doc-subbloque">
+          <h3 class="doc-subbloque__titulo">Átomos</h3>
+          <p class="doc-subbloque__desc">Elementos indivisibles de interfaz con nombres de clase BEM obligatorios.</p>
+
+          <div class="doc-componentes-fila">
+            <div class="doc-componente-caja">
+              <span class="doc-componente-caja__etiqueta">.btn-primario</span>
+              <button class="btn-primario" type="button">Sé tránsito &rarr;</button>
+            </div>
+
+            <div class="doc-componente-caja">
+              <span class="doc-componente-caja__etiqueta">.btn-secundario</span>
+              <button class="btn-secundario" type="button">Confirmar</button>
+            </div>
+
+            <div class="doc-componente-caja">
+              <span class="doc-componente-caja__etiqueta">.btn-cta</span>
+              <a href="#demo" class="btn-cta">Adoptá &rarr;</a>
+            </div>
+
+            <div class="doc-componente-caja">
+              <span class="doc-componente-caja__etiqueta">.btn-alerta</span>
+              <span class="btn-alerta">Donar</span>
+            </div>
+
+            <div class="doc-componente-caja">
+              <span class="doc-componente-caja__etiqueta">.badge-estado</span>
+              <span class="badge-estado">En Adopción</span>
+            </div>
+
+            <div class="doc-componente-caja">
+              <span class="doc-componente-caja__etiqueta">.campo-texto &amp; .etiqueta-campo</span>
+              <div style="width: 100%; max-width: 240px;">
+                <label class="etiqueta-campo">Nombre y apellido</label>
+                <input type="text" class="campo-texto" placeholder="ej : Camila Perez" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D.2 Moléculas -->
+        <div class="doc-subbloque">
+          <h3 class="doc-subbloque__titulo">Moléculas</h3>
+          <p class="doc-subbloque__desc">Combinaciones funcionales de átomos reutilizables en múltiples vistas.</p>
+
+          <div class="doc-moleculas-grilla">
+            <!-- Muestra de Tarjeta de Rescatado -->
+            <div class="doc-componente-tarjeta">
+              <span class="doc-componente-caja__etiqueta">.tarjeta-rescatado</span>
+              <article class="tarjeta-rescatado" style="max-width: 280px;">
+                <div class="tarjeta-rescatado__imagen-wrap">
+                  <div class="imagen-rescatado" style="display: flex; align-items: center; justify-content: center; background-color: var(--color-borde); color: var(--color-texto-suave); font-size: var(--tipo-sm); font-weight: 600;">
+                    imgs/destacado-1.png
+                  </div>
+                </div>
+                <div class="tarjeta-rescatado__cuerpo">
+                  <div class="tarjeta-rescatado__encabezado">
+                    <h4 class="tarjeta-rescatado__nombre">Mora</h4>
+                    <span class="badge-estado">En Adopción</span>
+                  </div>
+                  <p class="tarjeta-rescatado__datos">Mediana · 2 años · La Plata</p>
+                  <span class="tarjeta-rescatado__enlace">Ver ficha &rarr;</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Muestra de Tarjeta de Plan -->
+            <div class="doc-componente-tarjeta">
+              <span class="doc-componente-caja__etiqueta">.tarjeta-plan</span>
+              <div class="tarjeta-plan" style="max-width: 320px; border-color: var(--color-secundario); background-color: #FFFDF8;">
+                <span class="tarjeta-plan__nombre">Plan Huellita-$3.000</span>
+                <span class="tarjeta-plan__desc">Ayudás a comprar un desparasitario o parte de una medicación</span>
+              </div>
+            </div>
+
+            <!-- Muestra de Tarjeta de Alias -->
+            <div class="doc-componente-tarjeta">
+              <span class="doc-componente-caja__etiqueta">.tarjeta-alias</span>
+              <div class="tarjeta-alias" style="max-width: 320px;">
+                <p class="tarjeta-alias__linea"><span class="tarjeta-alias__etiqueta">Alias :</span> <strong>PERRITOSRESCATADOS01</strong></p>
+                <p class="tarjeta-alias__linea"><span class="tarjeta-alias__etiqueta">Titular :</span> Julia De Feo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D.3 Organismos -->
+        <div class="doc-subbloque">
+          <h3 class="doc-subbloque__titulo">Organismos</h3>
+          <p class="doc-subbloque__desc">Estructuras macro del proyecto con roles funcionales completos.</p>
+          <ul class="doc-organismos-lista">
+            <li><code>.encabezado-sitio</code>: Barra institucional en azul primario con navegación unificada, marca y acceso a donación.</li>
+            <li><code>.hero-principal</code>: Portada con título de impacto, bajada territorial, botón CTA e ilustración protegida.</li>
+            <li><code>.catalogo-adopciones</code> / <code>.grilla-adopciones</code>: Disposición modular para explorar rescatados con filtros interactivos en CSS puro.</li>
+            <li><code>.seccion-transitos</code> / <code>.modulo-formulario</code>: Módulo institucional de compromiso y postulación de hogares temporales.</li>
+            <li><code>.seccion-ayudar</code>: Gestión financiera integrada de deudas, transferencias directas y apadrinamientos.</li>
+            <li><code>.pie-sitio</code>: Cierre institucional uniforme con anclaje territorial en La Plata y redes sociales.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           E) DECISIONES TÉCNICAS 
+           ================================================================== -->
+      <article class="doc-bloque" aria-labelledby="subtitulo-decisiones">
+        <div class="doc-bloque__cabecera">
+          <span class="doc-bloque__etiqueta">Etapa 3.1 &middot; Sección E</span>
+          <h2 id="subtitulo-decisiones" class="doc-bloque__titulo">Decisiones técnicas</h2>
+        </div>
+
+        <div class="doc-decisiones-cuerpo">
+          <!-- PÁRRAFO 1: ESTRUCTURA CON CSS GRID -->
+          <p class="doc-decision-parrafo">
+            La estructura macro del sitio fue diseñada con CSS Grid desde la raíz mediante <code>body { display: grid; grid-template-rows: auto 1fr auto; }</code>, lo que garantiza una división precisa y sólida entre encabezado, contenido flexible y pie de página. Para las vistas internas y la composición de secciones se implementó una grilla modular de doce columnas fluidas en escritorio (<code>max-width: 1200px</code> con una separación de <code>32px</code> vía <code>--espacio-lg</code>) que se sintetiza limpiamente en dos columnas para tabletas y una sola columna vertical en celulares de <code>375px</code>, restringiendo el uso de Flexbox únicamente a la microcomposición interna de botones, barras de navegación y alineaciones de datos.
+          </p>
+
+          <!-- PÁRRAFO 2: CONTAINER QUERIES Y COMPONENTE -->
+          <p class="doc-decision-parrafo">
+            El componente elegido para implementar Container Queries es <code>.tarjeta-rescatado</code> (complementado también en <code>.tarjeta-final</code>), asignándole <code>container-type: inline-size; container-name: tarjeta-rescatado;</code>. Esta técnica permite que la tarjeta consulte el espacio real disponible en la celda de grilla donde habita en lugar de consultar el ancho total del viewport: cuando se renderiza en celdas estrechas de catálogos densos o carruseles móviles (menores a <code>260px</code>), compacta de inmediato su padding interno, apila su encabezado verticalmente y reduce el tamaño de fuente, mientras que al contar con más de <code>330px</code> en vistas individuales o grillas amplias expande su tipografía y aire interno sin requerir media queries duplicadas.
+          </p>
+
+          <!-- PÁRRAFO 3: MAYOR DIFICULTAD RESUELTA -->
+          <p class="doc-decision-parrafo">
+            El aspecto más difícil y desafiante de resolver consistió en materializar la interactividad completa de los catálogos y formularios —el filtrado reactivo entre perros, gatos y cachorros, así como el despliegue animado de checklists de confirmación de postulación y apadrinamiento— de forma puramente declarativa en CSS3 y sin una sola línea de JavaScript. Esto demandó estructurar cuidadosamente el árbol HTML para ubicar controles nativos ocultos como hermanos precedentes inmediatos y coordinar selectores combinadores complejos (<code>:checked ~ .catalogo-adopciones .tarjeta-rescatado:not(...)</code>), preservando simultáneamente la accesibilidad por teclado, la semántica nativa y el renderizado sin dependencias externas.
+          </p>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ORGANISMO: PIE DEL SITIO
+       ====================================================================== -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__contenido">
+      <p class="pie-sitio__titulo">Perritos Rescatados . La Plata</p>
+      <p class="pie-sitio__subtitulo">Instagram: @perritosrescatados · Red de tránsitos</p>
+    </div>
+  </footer>
+
+  <!-- Script accesible para alternar menú mobile sin dependencias -->
+  <script>
+    const btnMenu = document.getElementById('btnMenuMobile');
+    const navPrincipal = document.getElementById('navegacionPrincipal');
+
+    if (btnMenu && navPrincipal) {
+      btnMenu.addEventListener('click', () => {
+        const estaAbierto = navPrincipal.classList.toggle('esta-abierto');
+        btnMenu.setAttribute('aria-expanded', estaAbierto);
+      });
+    }
+  </script>
+</body>
+</html>

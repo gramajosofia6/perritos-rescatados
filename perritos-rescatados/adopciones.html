@@ -1,0 +1,413 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conocé a los perros y gatos en adopción en La Plata. Vacunados, desparasitados y con seguimiento responsable - Perritos Rescatados.">
+  <title>En Adopción | Perritos Rescatados La Plata</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos del proyecto (CSS puro sin frameworks) -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       ORGANISMO: ENCABEZADO DEL SITIO
+       ====================================================================== -->
+  <header class="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__barra">
+      <a href="index.html" class="encabezado-sitio__marca" title="Volver al inicio">Perritos Rescatados</a>
+
+      <!-- Navegación hacia todas las vistas del proyecto -->
+      <nav class="navegacion-sitio" id="navegacionPrincipal" aria-label="Navegación principal">
+        <ul class="navegacion-sitio__lista">
+          <li><a href="adopciones.html" class="navegacion-sitio__enlace navegacion-sitio__enlace--activo" aria-current="page">Adopciones</a></li>
+          <li><a href="transitos.html" class="navegacion-sitio__enlace">Tránsitos</a></li>
+          <li><a href="ayudar.html" class="navegacion-sitio__enlace">Ayudar</a></li>
+          <li><a href="finales-felices.html" class="navegacion-sitio__enlace">Finales felices</a></li>
+          <li><a href="contacto.html" class="navegacion-sitio__enlace">Contacto</a></li>
+          <li><a href="sistema.html" class="navegacion-sitio__enlace">Sistema de diseño</a></li>
+        </ul>
+      </nav>
+
+      <div class="encabezado-sitio__acciones">
+        <a href="ayudar.html" class="btn-alerta">Donar</a>
+        <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacionPrincipal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         SECCIÓN: CATÁLOGO DE EN ADOPCIÓN CON FILTROS EN CSS PURO
+         ==================================================================== -->
+    <section class="seccion-adopciones contenedor" aria-labelledby="titulo-adopciones">
+      
+      <!-- Flechita para volver al Home -->
+      <div class="seccion-adopciones__retorno">
+        <a href="index.html" class="enlace-retorno" title="Volver a la página principal">
+          <span aria-hidden="true">&larr;</span> Volver al inicio
+        </a>
+      </div>
+
+      <!-- Encabezado y bajada explicativa -->
+      <header class="seccion-adopciones__encabezado">
+        <h1 id="titulo-adopciones" class="seccion-adopciones__titulo">En adopción</h1>
+        <p class="seccion-adopciones__bajada">
+          Conocé a los perros y gatos que buscan familia en La Plata. Todos se entregan vacunados , desparasitados y con seguimiento.
+        </p>
+      </header>
+
+      <!-- Módulo interactivo con inputs radio y catálogo como hermanos adyacentes -->
+      <div class="modulo-adopciones">
+        
+        <!-- FILTROS INTERACTIVOS EN CSS PURO (Inputs tipo radio + Labels) -->
+        <input type="radio" id="filtro-todos" name="filtro-adopcion" class="filtro-control" checked>
+        <label for="filtro-todos" class="filtro-pildora">Todos</label>
+
+        <input type="radio" id="filtro-perros" name="filtro-adopcion" class="filtro-control">
+        <label for="filtro-perros" class="filtro-pildora">Perros</label>
+
+        <input type="radio" id="filtro-gatos" name="filtro-adopcion" class="filtro-control">
+        <label for="filtro-gatos" class="filtro-pildora">Gatos</label>
+
+        <input type="radio" id="filtro-cachorros" name="filtro-adopcion" class="filtro-control">
+        <label for="filtro-cachorros" class="filtro-pildora">Cachorros</label>
+
+        <!-- CATÁLOGO COMPLETO DE 9 FICHAS (Hermanos generales '~' de los inputs) -->
+        <div class="catalogo-adopciones" role="region" aria-live="polite">
+          
+          <!-- FICHA 1: CARME (PERROS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--perro">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/perro-1.png" 
+                alt="Foto de Carme, perra en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Carme</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Mediana · 2 años · La Plata</p>
+              
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+              <input type="checkbox" id="toggle-ficha-carme" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-carme" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Carme">
+                <p><strong>Salud:</strong> Vacunada, desparasitada y castrada.</p>
+                <p><strong>Carácter:</strong> Muy dócil, tranquila en casa y pasea muy bien con correa.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Adopción responsable en La Plata con seguimiento.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 2: SOFI (GATOS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--gato">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/gato-1.png" 
+                alt="Foto de Sofi, gata en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Sofi</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Chica · 1 año · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+               <input type="checkbox" id="toggle-ficha-sofi" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-sofi" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Sofi">
+                <p><strong>Salud:</strong> Esterilizada, desparasitada y test negativo.</p>
+                <p><strong>Carácter:</strong> Juguetona, ronronera y muy sociable con otros felinos.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Hogares con protección en ventanas/balcón en La Plata.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 3: TASHA (CACHORROS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--cachorro">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/cachorro-1.png" 
+                alt="Foto de Tasha, cachorra en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Tasha</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Cachorro · 2 meses · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+              <input type="checkbox" id="toggle-ficha-tasha" class="tarjeta-rescatado__toggle-ficha"> 
+              <label for="toggle-ficha-tasha" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Tasha">
+                <p><strong>Salud:</strong> Desparasitada y primera dosis de vacuna aplicada.</p>
+                <p><strong>Carácter:</strong> Activa, afectuosa y se adapta muy rápido a rutinas.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Compromiso obligatorio de castración a los 6 meses.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 4: MILO (PERROS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--perro">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/perro-2.png" 
+                alt="Foto de Milo, perro en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Milo</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Mediano · 1 año y medio · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+              <input type="checkbox" id="toggle-ficha-milo" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-milo" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Milo">
+                <p><strong>Salud:</strong> Vacunado completo, castrado y libreta sanitaria al día.</p>
+                <p><strong>Carácter:</strong> Alegre, juguetón y protector; convive con otros perros.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Ideal para casa con patio cerrado en La Plata.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 5: OLIVER (GATOS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--gato">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/gato-2.png" 
+                alt="Foto de Oliver, gato en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Oliver</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Mediano · 2 años · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+               <input type="checkbox" id="toggle-ficha-oliver" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-oliver" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Oliver">
+                <p><strong>Salud:</strong> Castrado, desparasitado y control veterinario al día.</p>
+                <p><strong>Carácter:</strong> Calmo, cariñoso, le gusta descansar y recibir mimos.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Adopción responsable en departamento seguro en La Plata.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 6: PIPO (CACHORROS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--cachorro">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/cachorro-2.png" 
+                alt="Foto de Pipo, cachorro en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Pipo</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Cachorro · 3 meses · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+              <input type="checkbox" id="toggle-ficha-pipo" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-pipo" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Pipo">
+                <p><strong>Salud:</strong> Vacunación acorde a la edad y desparasitación completa.</p>
+                <p><strong>Carácter:</strong> Muy curioso, juguetón y sociable con niños y mascotas.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Seguimiento y castración garantizada a los 6 meses.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 7: ROCKY (PERROS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--perro">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/perro-3.png" 
+                alt="Foto de Rocky, perro en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Rocky</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Grande · 3 años · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+              <input type="checkbox" id="toggle-ficha-rocky" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-rocky" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Rocky">
+                <p><strong>Salud:</strong> Castrado, vacunado anual y excelente estado físico.</p>
+                <p><strong>Carácter:</strong> Fiel, compañero incondicional y muy obediente en rutinas.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Requiere espacio amplio o paseos diarios en La Plata.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 8: MÍA (GATOS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--gato">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/gato-3.png" 
+                alt="Foto de Mía, gata en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Mía</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Chica · 8 meses · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+              <input type="checkbox" id="toggle-ficha-mia" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-mia" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Mía">
+                <p><strong>Salud:</strong> Castrada, desparasitada y libre de parásitos internos/externos.</p>
+                <p><strong>Carácter:</strong> Dulce, curiosa, ronronea apenas la acariciás.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Hogar seguro con redes de protección en La Plata.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 9: NINA (CACHORROS) -->
+          <article class="tarjeta-rescatado tarjeta-rescatado--cachorro">
+            <div class="tarjeta-rescatado__imagen-wrap">
+              <img 
+                src="imgs/cachorro-3.png" 
+                alt="Foto de Nina, cachorra en adopción" 
+                class="imagen-rescatado"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-rescatado__cuerpo">
+              <div class="tarjeta-rescatado__encabezado">
+                <h2 class="tarjeta-rescatado__nombre">Nina</h2>
+                <span class="badge-estado">En Adopción</span>
+              </div>
+              <p class="tarjeta-rescatado__datos">Cachorro · 4 meses · La Plata</p>
+
+              <!-- Desplegable en CSS puro: Checkbox toggle + Label + Bloque desplegable -->
+              <input type="checkbox" id="toggle-ficha-nina" class="tarjeta-rescatado__toggle-ficha">
+              <label for="toggle-ficha-nina" class="tarjeta-rescatado__enlace tarjeta-rescatado__enlace--boton">
+                <span class="tarjeta-rescatado__texto-cerrado">Ver ficha &rarr;</span>
+                <span class="tarjeta-rescatado__texto-abierto">Cerrar ficha &times;</span>
+              </label>
+              <div class="tarjeta-rescatado__detalle-ficha" role="region" aria-label="Información detallada de Nina">
+                <p><strong>Salud:</strong> Plan de vacunación completo de cachorro y desparasitada.</p>
+                <p><strong>Carácter:</strong> Cariñosa, tierna y con muchas ganas de aprender.</p>
+                <p class="tarjeta-rescatado__nota-adopcion">Adopción responsable en La Plata con seguimiento.</p>
+                <a href="contacto.html" class="tarjeta-rescatado__link-adopcion">Consultar por adopción &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- CTA INFERIOR: FINALES FELICES -->
+        <div class="seccion-adopciones__cta-finales">
+          <a href="finales-felices.html" class="btn-cta btn-finales-felices">
+            Mirá nuestros finales felices &rarr;
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ORGANISMO: PIE DEL SITIO
+       ====================================================================== -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__contenido">
+      <p class="pie-sitio__titulo">Perritos Rescatados . La Plata</p>
+      <p class="pie-sitio__subtitulo">Instagram: @perritosrescatados · Red de tránsitos</p>
+    </div>
+  </footer>
+
+  <!-- Script accesible para alternar menú mobile sin dependencias -->
+  <script>
+    const btnMenu = document.getElementById('btnMenuMobile');
+    const navPrincipal = document.getElementById('navegacionPrincipal');
+
+    if (btnMenu && navPrincipal) {
+      btnMenu.addEventListener('click', () => {
+        const estaAbierto = navPrincipal.classList.toggle('esta-abierto');
+        btnMenu.setAttribute('aria-expanded', estaAbierto);
+      });
+    }
+  </script>
+</body>
+</html>

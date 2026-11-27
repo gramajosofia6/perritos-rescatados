@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Colaborá con Perritos Rescatados en La Plata: donaciones por transferencia, pago de deudas veterinarias y planes de apadrinamiento mensual.">
+  <title>Cómo Ayudar | Perritos Rescatados La Plata</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos del proyecto (CSS puro sin frameworks) -->
+  <link rel="stylesheet" href="estilos.css">
+  
+</head>
+<body>
+
+  <!-- ======================================================================
+       ORGANISMO: ENCABEZADO DEL SITIO (Cabecera limpia sin botón Donar)
+       ====================================================================== -->
+  <header class="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__barra">
+      <a href="index.html" class="encabezado-sitio__marca" title="Volver al inicio">Perritos Rescatados</a>
+
+      <!-- Navegación hacia todas las vistas del proyecto -->
+      <nav class="navegacion-sitio" id="navegacionPrincipal" aria-label="Navegación principal">
+        <ul class="navegacion-sitio__lista">
+          <li><a href="adopciones.html" class="navegacion-sitio__enlace">Adopciones</a></li>
+          <li><a href="transitos.html" class="navegacion-sitio__enlace">Tránsitos</a></li>
+          <li><a href="ayudar.html" class="navegacion-sitio__enlace navegacion-sitio__enlace--activo" aria-current="page">Ayudar</a></li>
+          <li><a href="finales-felices.html" class="navegacion-sitio__enlace">Finales felices</a></li>
+          <li><a href="contacto.html" class="navegacion-sitio__enlace">Contacto</a></li>
+          <li><a href="sistema.html" class="navegacion-sitio__enlace">Sistema de diseño</a></li>
+        </ul>
+      </nav>
+
+      <div class="encabezado-sitio__acciones">
+        <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacionPrincipal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         ORGANISMO / SECCIÓN: CÓMO AYUDAR
+         ==================================================================== -->
+    <section class="seccion-ayudar contenedor" aria-labelledby="titulo-ayudar">
+      
+      <!-- Flechita para volver al Home -->
+      <div class="seccion-ayudar__retorno">
+        <a href="index.html" class="enlace-retorno" title="Volver a la página principal">
+          <span aria-hidden="true">&larr;</span> Volver al inicio
+        </a>
+      </div>
+
+      <!-- Título principal y bajada explicativa -->
+      <header class="seccion-ayudar__encabezado">
+        <h1 id="titulo-ayudar" class="seccion-ayudar__titulo">Cómo ayudar</h1>
+        <p class="seccion-ayudar__bajada">
+          No contamos con refugio físico ni subsidios : cada rescate se sostiene gracias a quienes colaboran.
+        </p>
+      </header>
+
+      <!-- Grilla macroestructural (1 columna en mobile, 2 columnas en desktop) -->
+      <div class="seccion-ayudar__grid">
+        
+        <!-- COLUMNA 1: TRANSFERENCIA DIRECTA Y DEUDA VETERINARIA -->
+        <div class="seccion-ayudar__finanzas">
+          
+          <!-- Recuadro con borde dorado/ámbar: Datos de transferencia -->
+          <article class="tarjeta-alias" aria-label="Datos bancarios para transferencia directa">
+            <p class="tarjeta-alias__linea"><span class="tarjeta-alias__etiqueta">Alias :</span> <strong>PERRITOSRESCATADOS01</strong></p>
+            <p class="tarjeta-alias__linea"><span class="tarjeta-alias__etiqueta">Titular :</span> Julia De Feo.</p>
+          </article>
+
+          <!-- Sección: Deuda y urgencias con recuadro rojizo/alerta -->
+          <article class="tarjeta-deuda" aria-labelledby="titulo-deuda">
+            <h2 id="titulo-deuda" class="seccion-ayudar__subtitulo">Deuda y urgencias</h2>
+            
+            <div class="tarjeta-deuda__caja">
+              <p class="tarjeta-deuda__total">Total : $762.000</p>
+              
+              <ul class="tarjeta-deuda__lista">
+                <li>Ecografías : $240.000</li>
+                <li>Radiografías : $120.000</li>
+                <li>Análisis de sangre: $56.000</li>
+                <li>Guarderías : $346.000</li>
+              </ul>
+
+              <p class="tarjeta-deuda__mensaje">
+                Cada aporte, por más mínimo que sea, ayuda a seguir salvando vidas. Muchas gracias.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- COLUMNA 2: APADRINAMIENTO CON PLAN MENSUAL -->
+        <div class="seccion-ayudar__apadrinar">
+          <section class="seccion-planes" aria-labelledby="titulo-planes">
+            <h2 id="titulo-planes" class="seccion-planes__titulo">Apadriná con un plan mensual</h2>
+            <p class="seccion-planes__bajada">
+              Tu aporte  mensual nos permite cubrir alimento,estudios, castraciones y urgencias de forma constante.
+            </p>
+
+            <!-- Módulo interactivo de planes en CSS puro -->
+            <div class="modulo-planes">
+              
+              <!-- Plan 1 -->
+              <input type="radio" id="plan-huellita" name="plan-apadrinar" class="control-plan" value="Plan Huellita-$3.000">
+              <label for="plan-huellita" class="tarjeta-plan">
+                <span class="tarjeta-plan__nombre">Plan Huellita-$3.000</span>
+                <span class="tarjeta-plan__desc">Ayudás a comprar un desparasitario o parte de una medicación</span>
+              </label>
+
+              <!-- Plan 2 -->
+              <input type="radio" id="plan-patita" name="plan-apadrinar" class="control-plan" value="Plan Patita Solidaria-$5.000">
+              <label for="plan-patita" class="tarjeta-plan">
+                <span class="tarjeta-plan__nombre">Plan Patita Solidaria-$5.000</span>
+                <span class="tarjeta-plan__desc">Cubris una pipeta antipulgas o varios días de alimento para un rescatado.</span>
+              </label>
+
+              <!-- Plan 3 -->
+              <input type="radio" id="plan-amigo" name="plan-apadrinar" class="control-plan" value="Plan Amigo Fiel-$10.000">
+              <label for="plan-amigo" class="tarjeta-plan">
+                <span class="tarjeta-plan__nombre">Plan Amigo Fiel-$10.000</span>
+                <span class="tarjeta-plan__desc">Ayudás con una consulta veterinaria o parte importante de una castración.</span>
+              </label>
+
+              <!-- Plan 4 -->
+              <input type="radio" id="plan-guardian" name="plan-apadrinar" class="control-plan" value="Plan Guardían Peludo-$15.000">
+              <label for="plan-guardian" class="tarjeta-plan">
+                <span class="tarjeta-plan__nombre">Plan Guardían Peludo-$15.000</span>
+                <span class="tarjeta-plan__desc">Cubris la mitad de una ecografía o gran parte de un tratamiento.</span>
+              </label>
+
+              <!-- Plan 5 -->
+              <input type="radio" id="plan-estrella" name="plan-apadrinar" class="control-plan" value="Plan Estrella Canina-$20.000">
+              <label for="plan-estrella" class="tarjeta-plan">
+                <span class="tarjeta-plan__nombre">Plan Estrella Canina-$20.000</span>
+                <span class="tarjeta-plan__desc">Financias dos tercios de una ecografía o casi la mitad de un análisis de sangre.</span>
+              </label>
+
+              <!-- Acción: enlace directo a la vista del plan elegido -->
+              <div class="accion-apadrinar">
+                <a href="plan-elegido.html" class="btn-secundario btn-elegir-plan">
+                  Elegí plan para apadrinar
+                </a>
+              </div>
+
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ORGANISMO: PIE DEL SITIO
+       ====================================================================== -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__contenido">
+      <p class="pie-sitio__titulo">Perritos Rescatados . La Plata</p>
+      <p class="pie-sitio__subtitulo">Instagram: @perritosrescatados · Red de tránsitos</p>
+    </div>
+  </footer>
+
+  <!-- Script accesible para alternar menú mobile sin dependencias -->
+  <script>
+    const btnMenu = document.getElementById('btnMenuMobile');
+    const navPrincipal = document.getElementById('navegacionPrincipal');
+
+    if (btnMenu && navPrincipal) {
+      btnMenu.addEventListener('click', () => {
+        const estaAbierto = navPrincipal.classList.toggle('esta-abierto');
+        btnMenu.setAttribute('aria-expanded', estaAbierto);
+      });
+    }
+  </script>
+</body>
+</html> 
